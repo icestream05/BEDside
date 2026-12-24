@@ -309,8 +309,13 @@ button {
 
 .overlay {
   position: fixed;
-  inset: 0;
-  z-index: 5;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
   background: rgba(0,0,0,.65);
   display: flex;
   justify-content: flex-end;
@@ -325,6 +330,7 @@ button {
   max-width: 100%;
   height: 100%;
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--panel);
   border-left: 1px solid var(--line);
   padding: 30px;
