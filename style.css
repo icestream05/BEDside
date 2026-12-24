@@ -525,3 +525,183 @@ body.night-dim .app-shell {
     margin-top: 25px;
   }
 }
+/* =================================
+   BEDside v0.3 SETTINGS
+================================= */
+
+.swatch.obsidian {
+  background: #090b10;
+}
+
+.settings-description {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
+.time-settings {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.time-settings label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.time-settings input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.intensity-setting {
+  margin-top: 20px;
+}
+
+.intensity-setting input {
+  width: 100%;
+  margin-top: 15px;
+  accent-color: var(--accent);
+}
+
+.system-info {
+  margin-top: 15px;
+}
+
+.system-info div {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+
+.system-info span {
+  color: var(--muted);
+}
+
+.system-info strong {
+  font-weight: 600;
+}
+
+.reset-button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  background: transparent;
+  color: #e58b8b;
+  border: 1px solid rgba(229,139,139,.35);
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.settings-panel {
+  padding-bottom: 45px;
+}
+
+/* =================================
+   NIGHTSTAND MODE
+================================= */
+
+body.nightstand {
+  background: #000;
+}
+
+body.nightstand .app-shell {
+  filter: brightness(.22);
+  transition: filter .5s;
+}
+
+body.nightstand .weather-card,
+body.nightstand .topbar-right,
+body.nightstand .footer,
+body.nightstand .clock-caption,
+body.nightstand #greeting,
+body.nightstand #dateLine {
+  display: none !important;
+}
+
+body.nightstand .dashboard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.nightstand .clock-area {
+  padding: 0;
+  text-align: center;
+}
+
+body.nightstand .time {
+  font-size: min(29vw, 300px);
+  margin: 0;
+  letter-spacing: -.09em;
+  font-weight: 400;
+}
+
+.nightstand-hint {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: rgba(255,255,255,.2);
+  font-size: 9px;
+  letter-spacing: .2em;
+  pointer-events: none;
+}
+
+body.nightstand .nightstand-hint {
+  display: block;
+}
+
+body.nightstand .overlay {
+  display: none !important;
+}
+
+/* =================================
+   NIGHT DIMMING
+================================= */
+
+body.night-dim .app-shell {
+  filter: brightness(var(--dim-level, .38));
+  transition: filter .5s;
+}
+
+/* =================================
+   MOBILE / OLD SAFARI
+================================= */
+
+@media (max-width: 760px) {
+  .time-settings {
+    gap: 8px;
+  }
+
+  .settings-panel {
+    padding: 22px;
+  }
+
+  body.nightstand .time {
+    font-size: 24vw;
+  }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  body.nightstand .time {
+    font-size: 25vw;
+  }
+}
