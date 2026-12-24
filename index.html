@@ -1,55 +1,168 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <meta name="theme-color" content="#090b10">
-
-    <title>BEDside</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="theme-color" content="#090b10">
+  <title>BEDside</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="theme-obsidian">
 
-    <main class="clock-container">
+  <main class="app-shell">
 
-        <header class="header">
-            <div class="logo">
-                <span class="logo-dot"></span>
-                BEDside
-            </div>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        BEDside
+      </div>
 
-            <div class="header-label">
-                PERSONAL CLOCK SYSTEM
-            </div>
-        </header>
+      <div class="topbar-right">
+        <span class="system-label">PERSONAL CLOCK SYSTEM</span>
+        <button class="icon-button" id="themeButton">◐</button>
+        <button class="icon-button" id="settingsButton">⚙</button>
+      </div>
+    </header>
 
-        <section class="clock-content">
+    <section class="dashboard">
 
-            <div class="date" id="date">
-                ЗАГРУЗКА...
-            </div>
+      <section class="clock-area">
+        <div class="eyebrow" id="greeting">ХОРОШЕГО ДНЯ</div>
 
-            <div class="time" id="time">
-                00:00
-            </div>
+        <div class="time" id="time">00:00</div>
 
-            <div class="seconds" id="seconds">
-                00
-            </div>
+        <div class="date-line">
+          <span class="date-marker"></span>
+          <span id="date">ЗАГРУЗКА...</span>
+        </div>
 
-        </section>
+        <div class="clock-caption">
+          BEDside PERSONAL CLOCK
+        </div>
+      </section>
 
-        <footer class="footer">
-            <span>SYSTEM ONLINE</span>
-            <span>BEDside v0.1</span>
-        </footer>
+      <aside class="weather-card">
 
-    </main>
+        <div class="weather-header">
+          <div>
+            <div class="eyebrow">ПОГОДА СЕЙЧАС</div>
+            <div class="weather-city">Красноярск</div>
+            <div class="weather-country">РОССИЯ</div>
+          </div>
 
-    <script src="app.js"></script>
+          <div class="weather-icon" id="weatherIcon">☁</div>
+        </div>
 
+        <div class="temperature-row">
+          <div class="temperature" id="temperature">--°</div>
+          <div class="weather-description" id="weatherDescription">
+            Загрузка...
+          </div>
+        </div>
+
+        <div class="feels-like">
+          ОЩУЩАЕТСЯ КАК
+          <strong id="feelsLike">--°</strong>
+        </div>
+
+        <div class="weather-divider"></div>
+
+        <div class="weather-details">
+          <div class="weather-detail">
+            <span class="detail-icon">💧</span>
+            <span class="detail-label">ВЛАЖНОСТЬ</span>
+            <strong id="humidity">--%</strong>
+          </div>
+
+          <div class="weather-detail">
+            <span class="detail-icon">↗</span>
+            <span class="detail-label">ВЕТЕР</span>
+            <strong id="wind">-- м/с</strong>
+          </div>
+        </div>
+
+        <div class="forecast">
+          <div class="forecast-title">СЕГОДНЯ</div>
+          <div class="forecast-values">
+            <span class="forecast-high" id="highTemp">↑ --°</span>
+            <span class="forecast-low" id="lowTemp">↓ --°</span>
+          </div>
+        </div>
+
+        <div class="weather-updated" id="weatherUpdated">
+          ОБНОВЛЕНИЕ ПОГОДЫ
+        </div>
+
+      </aside>
+
+    </section>
+
+    <footer class="footer">
+      <div>
+        <span class="status-dot"></span>
+        <span id="statusText">SYSTEM ONLINE</span>
+      </div>
+
+      <div class="footer-version">BEDside v0.2</div>
+    </footer>
+
+  </main>
+
+  <div class="overlay hidden" id="settingsOverlay">
+    <section class="settings-panel">
+
+      <div class="settings-heading">
+        <div>
+          <div class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</div>
+          <h1>Настройки</h1>
+        </div>
+        <button class="icon-button" id="closeSettings">×</button>
+      </div>
+
+      <div class="setting-section">
+        <div class="eyebrow">ТЕМА ОФОРМЛЕНИЯ</div>
+
+        <div class="theme-options">
+          <button class="theme-choice active" data-theme="obsidian">
+            <span class="swatch obsidian"></span> Obsidian
+          </button>
+
+          <button class="theme-choice" data-theme="sand">
+            <span class="swatch sand"></span> Sand
+          </button>
+
+          <button class="theme-choice" data-theme="mint">
+            <span class="swatch mint"></span> Mint
+          </button>
+        </div>
+      </div>
+
+      <div class="setting-section">
+        <div class="eyebrow">НОЧНОЙ РЕЖИМ</div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Автоматическое затемнение</strong>
+            <small>22:00 — 07:00</small>
+          </div>
+
+          <label class="switch">
+            <input type="checkbox" id="nightMode" checked>
+            <span></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-note">
+        Погода загружается автоматически для Красноярска.
+        Обновление каждые 30 минут.
+      </div>
+
+    </section>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
