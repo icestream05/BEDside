@@ -450,8 +450,9 @@
   }
 
   $("settingsButton").addEventListener("click", function () {
+    alert("SETTINGS BUTTON WORKS");
     showSettings(true);
-  });
+});
 
   $("closeSettings").addEventListener("click", function () {
     showSettings(false);
