@@ -445,10 +445,7 @@
   ================================= */
 
   function showSettings(show) {
-  alert("SHOW SETTINGS: " + show);
-  overlay.classList.remove("hidden");
-  overlay.style.display = "flex";
-  overlay.style.zIndex = "99999";
+    overlay.classList.toggle("hidden", !show);
 }
 
   $("settingsButton").addEventListener("click", function () {
