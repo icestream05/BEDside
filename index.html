@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -12,7 +11,7 @@
 </head>
 <body class="theme-obsidian">
 
-  <main class="app-shell">
+  <main class="app-shell" id="appShell">
 
     <header class="topbar">
       <div class="brand">
@@ -23,6 +22,7 @@
       <div class="topbar-right">
         <span class="system-label">PERSONAL CLOCK SYSTEM</span>
         <button class="icon-button" id="themeButton">◐</button>
+        <button class="icon-button" id="nightstandButton">☾</button>
         <button class="icon-button" id="settingsButton">⚙</button>
       </div>
     </header>
@@ -31,36 +31,29 @@
 
       <section class="clock-area">
         <div class="eyebrow" id="greeting">ХОРОШЕГО ДНЯ</div>
-
         <div class="time" id="time">00:00</div>
 
-        <div class="date-line">
+        <div class="date-line" id="dateLine">
           <span class="date-marker"></span>
           <span id="date">ЗАГРУЗКА...</span>
         </div>
 
-        <div class="clock-caption">
-          BEDside PERSONAL CLOCK
-        </div>
+        <div class="clock-caption">BEDside PERSONAL CLOCK</div>
       </section>
 
-      <aside class="weather-card">
-
+      <aside class="weather-card" id="weatherCard">
         <div class="weather-header">
           <div>
             <div class="eyebrow">ПОГОДА СЕЙЧАС</div>
             <div class="weather-city">Красноярск</div>
             <div class="weather-country">РОССИЯ</div>
           </div>
-
           <div class="weather-icon" id="weatherIcon">☁</div>
         </div>
 
         <div class="temperature-row">
           <div class="temperature" id="temperature">--°</div>
-          <div class="weather-description" id="weatherDescription">
-            Загрузка...
-          </div>
+          <div class="weather-description" id="weatherDescription">Загрузка...</div>
         </div>
 
         <div class="feels-like">
@@ -95,7 +88,6 @@
         <div class="weather-updated" id="weatherUpdated">
           ОБНОВЛЕНИЕ ПОГОДЫ
         </div>
-
       </aside>
 
     </section>
@@ -105,11 +97,16 @@
         <span class="status-dot"></span>
         <span id="statusText">SYSTEM ONLINE</span>
       </div>
-
-      <div class="footer-version">BEDside v0.2</div>
+      <div class="footer-version">BEDside v0.3</div>
     </footer>
 
   </main>
+
+  <div class="nightstand-hint" id="nightstandHint">
+    КОСНИТЕСЬ ЭКРАНА ДЛЯ ВЫХОДА
+  </div>
+
+  <!-- SETTINGS -->
 
   <div class="overlay hidden" id="settingsOverlay">
     <section class="settings-panel">
@@ -122,23 +119,64 @@
         <button class="icon-button" id="closeSettings">×</button>
       </div>
 
+      <!-- APPEARANCE -->
+
       <div class="setting-section">
-        <div class="eyebrow">ТЕМА ОФОРМЛЕНИЯ</div>
+        <div class="eyebrow">ВНЕШНИЙ ВИД</div>
 
         <div class="theme-options">
-          <button class="theme-choice active" data-theme="obsidian">
+          <button class="theme-choice" data-theme="obsidian">
             <span class="swatch obsidian"></span> Obsidian
           </button>
-
           <button class="theme-choice" data-theme="sand">
             <span class="swatch sand"></span> Sand
           </button>
-
           <button class="theme-choice" data-theme="mint">
             <span class="swatch mint"></span> Mint
           </button>
         </div>
       </div>
+
+      <!-- DISPLAY -->
+
+      <div class="setting-section">
+        <div class="eyebrow">ОТОБРАЖЕНИЕ</div>
+
+        <div class="setting-row">
+          <div>
+            <strong>24-часовой формат</strong>
+            <small>Например, 18:45 вместо 6:45 PM</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="format24" checked>
+            <span></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Показывать дату</strong>
+            <small>День недели и число</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="showDate" checked>
+            <span></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Приветствие</strong>
+            <small>Доброе утро, хороший день и т.д.</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="showGreeting" checked>
+            <span></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- NIGHT MODE -->
 
       <div class="setting-section">
         <div class="eyebrow">НОЧНОЙ РЕЖИМ</div>
@@ -146,19 +184,121 @@
         <div class="setting-row">
           <div>
             <strong>Автоматическое затемнение</strong>
-            <small>22:00 — 07:00</small>
+            <small>Включение по расписанию</small>
           </div>
-
           <label class="switch">
             <input type="checkbox" id="nightMode" checked>
             <span></span>
           </label>
         </div>
+
+        <div class="time-settings">
+          <label>
+            <span>Начало</span>
+            <input type="time" id="nightStart" value="22:00">
+          </label>
+
+          <label>
+            <span>Окончание</span>
+            <input type="time" id="nightEnd" value="07:00">
+          </label>
+        </div>
+
+        <div class="intensity-setting">
+          <div class="setting-row">
+            <strong>Интенсивность затемнения</strong>
+            <strong id="dimValue">38%</strong>
+          </div>
+          <input type="range" id="dimIntensity" min="15" max="85" value="38">
+        </div>
+      </div>
+
+      <!-- NIGHTSTAND -->
+
+      <div class="setting-section">
+        <div class="eyebrow">NIGHTSTAND MODE</div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Автоматическое включение</strong>
+            <small>Прикроватный режим по расписанию</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="nightstandSchedule">
+            <span></span>
+          </label>
+        </div>
+
+        <div class="time-settings">
+          <label>
+            <span>Начало</span>
+            <input type="time" id="standStart" value="23:00">
+          </label>
+
+          <label>
+            <span>Окончание</span>
+            <input type="time" id="standEnd" value="07:00">
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Ручное управление</strong>
+            <small>Разрешить включение кнопкой</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="standManual" checked>
+            <span></span>
+          </label>
+        </div>
+
+        <p class="settings-description">
+          В прикроватном режиме отображаются только часы.
+          Коснитесь экрана, чтобы вернуться.
+        </p>
+      </div>
+
+      <!-- WEATHER -->
+
+      <div class="setting-section">
+        <div class="eyebrow">ПОГОДА</div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Отображать погоду</strong>
+            <small>Красноярск, Россия</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="showWeather" checked>
+            <span></span>
+          </label>
+        </div>
+
+        <div class="settings-description">
+          Обновление данных каждые 30 минут.
+          Источник: Open-Meteo.
+        </div>
+      </div>
+
+      <!-- SYSTEM -->
+
+      <div class="setting-section">
+        <div class="eyebrow">СИСТЕМА</div>
+
+        <div class="system-info">
+          <div><span>Приложение</span><strong>BEDside</strong></div>
+          <div><span>Версия</span><strong>0.3</strong></div>
+          <div><span>Платформа</span><strong>Web / iOS</strong></div>
+        </div>
+
+        <button class="reset-button" id="resetSettings">
+          Сбросить настройки
+        </button>
       </div>
 
       <div class="settings-note">
-        Погода загружается автоматически для Красноярска.
-        Обновление каждые 30 минут.
+        BEDside PERSONAL CLOCK SYSTEM
+        <br>Все настройки сохраняются автоматически.
       </div>
 
     </section>
